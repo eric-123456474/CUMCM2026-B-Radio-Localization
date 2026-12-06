@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 运行输出
+q3_output/
+q4_output/
+output/
+*.png
+*.jpg
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

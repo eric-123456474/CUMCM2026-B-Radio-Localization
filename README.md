@@ -87,7 +87,9 @@ CUMCM2026B-Radio-Localization/
 │   ├── p1_localization_region.py     Problem 1: boundedness, half-plane intersection, rotating calipers, coverage test
 │   ├── p2_optimal_second_site.py     Problem 2: area law, Min-Max robust optimization, candidate region
 │   ├── p3_omni_source_online.py      Problem 3: online search, localization, and clearance of omnidirectional sources
-│   └── p4_mixed_sources_online.py    Problem 4: online search and clearance of mixed omnidirectional and directional sources
+│   ├── p4_mixed_sources_online.py    Problem 4: online search and clearance of mixed omnidirectional and directional sources
+│   ├── ProbB_Q3_Online.m             MATLAB online client, Problem 3: 7-station cooperative search + certified clearance
+│   └── ProbB_Q4_Online.m             MATLAB online client, Problem 4: mixed omnidirectional and directional sources
 ├── docs/
 │   └── 程序使用说明.txt               Original usage documentation from the contest support material
 ├── logs/
@@ -98,7 +100,7 @@ CUMCM2026B-Radio-Localization/
 └── README.md
 ```
 
-> The source code is identical to the appendix of the paper and to the support material submitted to the contest. Files were only renamed and reorganized for readability.
+> The source code is identical to the appendix of the paper and to the support material submitted to the contest. Files were only renamed and reorganized for readability. The MATLAB online clients share the same strategy layer as the Python versions, with the communication layer implemented against the contest API spec; the team ID is entered at runtime and is not hardcoded in the source.
 
 ### Getting Started
 
@@ -137,6 +139,18 @@ python src/p4_mixed_sources_online.py --robot-id <team-id>
 
 # offline: 20 games with a 50% directional-source ratio
 python src/p4_mixed_sources_online.py --offline --seeds 20 --dir-ratio 0.5
+```
+
+**MATLAB online clients** (Problems 3 and 4; strategy layer identical to the Python versions, MATLAB R2016b or later, no toolbox required):
+
+```matlab
+% prompts for the team ID at startup
+ProbB_Q3_Online
+ProbB_Q4_Online
+
+% or pass the team ID as the first argument
+ProbB_Q3_Online('2026XXXXXXXX', 'http://127.0.0.1:2026')
+ProbB_Q4_Online('2026XXXXXXXX', 'http://127.0.0.1:2026')
 ```
 
 ### Results
@@ -267,7 +281,9 @@ CUMCM2026B-Radio-Localization/
 │   ├── p1_localization_region.py     问题一：有界性判据 + 半平面交 + 旋转卡壳 + 覆盖判定
 │   ├── p2_optimal_second_site.py     问题二：面积公式 + Min-Max 鲁棒优化 + 候选区域
 │   ├── p3_omni_source_online.py      问题三：全向源在线搜索定位与清除
-│   └── p4_mixed_sources_online.py    问题四：混合源在线搜索定位与清除
+│   ├── p4_mixed_sources_online.py    问题四：混合源在线搜索定位与清除
+│   ├── ProbB_Q3_Online.m             问题三 MATLAB 在线对战客户端：七站协同搜索 + 认证清除
+│   └── ProbB_Q4_Online.m             问题四 MATLAB 在线对战客户端：全向 + 定向混合源
 ├── docs/
 │   └── 程序使用说明.txt               原支撑材料说明文档
 ├── logs/
@@ -278,7 +294,7 @@ CUMCM2026B-Radio-Localization/
 └── README.md
 ```
 
-> 源码内容与论文附录、竞赛提交的支撑材料完全一致，仅重命名文件以便阅读。
+> 源码内容与论文附录、竞赛提交的支撑材料完全一致，仅重命名文件以便阅读。MATLAB 在线对战客户端与 Python 版策略层逐函数一致，队号在运行时输入，源码中不含队号等身份信息。
 
 ### 四、运行方法
 
@@ -319,6 +335,18 @@ python src/p4_mixed_sources_online.py --robot-id <队号>
 
 # 离线自测：20 局，定向源占比 50%
 python src/p4_mixed_sources_online.py --offline --seeds 20 --dir-ratio 0.5
+```
+
+**MATLAB 在线对战客户端**（问题 3 / 问题 4；策略层与 Python 版一致，MATLAB R2016b 及以上，无需工具箱）：
+
+```matlab
+% 启动时提示输入队号
+ProbB_Q3_Online
+ProbB_Q4_Online
+
+% 或以第一个参数传入队号
+ProbB_Q3_Online('2026XXXXXXXX', 'http://127.0.0.1:2026')
+ProbB_Q4_Online('2026XXXXXXXX', 'http://127.0.0.1:2026')
 ```
 
 ### 五、实测结果
